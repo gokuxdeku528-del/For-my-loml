@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8dce8">
+<title>For My Tanu ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Sacramento&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+html,body{margin:0;min-height:100%;}body{overflow-x:hidden}
+.hero-flower-wrapper{position:relative;width:min(100%,440px);height:min(72vw,440px);min-height:300px;margin:0 auto;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;background:transparent;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="loader" id="loader"><div class="loader-content"><div class="loader-flower">✿</div><p>Preparing a little surprise...</p><div class="loader-line"><span></span></div></div></div>
+<div class="ambient-background" aria-hidden="true"><div class="ambient-glow glow-one"></div><div class="ambient-glow glow-two"></div><div class="ambient-glow glow-three"></div></div>
+<div class="particle-container" id="particleContainer" aria-hidden="true"></div>
+<canvas id="petalCanvas" aria-hidden="true"></canvas>
+<audio id="backgroundMusic" loop preload="auto"><source src="song.mp3" type="audio/mpeg"></audio>
+<button class="music-control" id="musicButton" type="button" aria-label="Play background music" aria-pressed="false"><span class="music-icon">♫</span><span class="music-label">Play Music</span><span class="music-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+<header class="site-header" id="siteHeader">
+<a href="#home" class="site-logo">For My Tanu <span>♡</span></a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+<nav class="navigation" id="navigation"><a href="#home">Home</a><a href="#letter">Letter</a><a href="#memories">Memories</a><a href="#reasons">Reasons</a><a href="#birthday">Birthday</a><a href="#surprise">Surprise ♡</a></nav>
+</header>
+<main id="mainExperience">
+<section class="hero-section" id="home">
+<div class="hero-decoration hero-decoration-left" aria-hidden="true"><span>♡</span><span>✿</span><span>✧</span></div>
+<div class="hero-content"><p class="eyebrow">A LITTLE SURPRISE</p><h1 class="hero-title">Happy Birthday <span class="hero-name">Tanu ♡</span></h1><p class="hero-description">You make my little world brighter.</p>
+<div class="hero-flower-wrapper"><div class="flower-glow"></div><canvas id="gl" class="lily-canvas" aria-label="Animated pink lily flower"></canvas><div class="flower-fallback" aria-hidden="true">✿</div></div>
+<div class="hero-bottom"><p class="hero-small-text">Something special is waiting for you</p><button class="primary-button" id="openEnvelopeButton" type="button"><span>Open Your Surprise</span><span class="button-arrow">↗</span></button></div></div>
+<div class="hero-side-note"><span>Made with love</span><span>20 · 02 · 2027</span></div><div class="scroll-indicator"><span>Scroll a little</span><span class="scroll-arrow">↓</span></div>
+</section>
+<section class="envelope-section" id="envelope"><div class="section-heading"><p class="eyebrow">A LITTLE SOMETHING</p><h2>A letter for you</h2><p>Some words that I wanted you to read.</p></div>
+<div class="envelope-scene"><div class="envelope-glow"></div><div class="envelope" id="envelopeElement"><div class="envelope-back"></div><div class="envelope-letter"><span class="letter-preview">For my favourite person ♡</span></div><div class="envelope-front"></div><div class="envelope-flap"></div><div class="envelope-seal"><span>♡</span></div></div><button class="text-button" id="envelopeOpenButton" type="button">Tap to open your letter ✧</button></div></section>
+<section class="letter-section" id="letter"><div class="letter-card"><div class="letter-top-decoration"><span>♡</span><span>✿</span><span>♡</span></div><p class="eyebrow">A NOTE FROM MY HEART</p><h2>To my Tanu,</h2><div class="letter-body"><p>Happy Birthday, my favourite person.</p><p>I don't think words will ever be enough to explain how much you mean to me. But I still wanted to make something special for you.</p><p>Every little memory, every random conversation, every silly moment — they all mean something to me.</p><p>I hope this new year of your life brings you happiness, peace and everything your heart wishes for.</p><p>Never forget how special you are.</p></div><div class="letter-signature"><span>Always yours,</span><strong>Someone who loves you ♡</strong></div><div class="letter-stamp">20 FEB</div></div></section>
+<section class="memories-section" id="memories"><div class="section-heading"><p class="eyebrow">LITTLE MOMENTS</p><h2>Our memories</h2><p>Little moments that deserve to stay forever.</p></div><div class="memory-gallery">
+<article class="memory-card memory-card-large"><div class="memory-photo"><img src="images/memory-1.jpg" alt="A special memory" loading="lazy"><span class="photo-placeholder">Our little moment ♡</span></div><div class="memory-caption"><span>01</span><p>A moment to remember</p></div></article>
+<article class="memory-card"><div class="memory-photo"><img src="images/memory-2.jpg" alt="A favourite memory" loading="lazy"><span class="photo-placeholder">A favourite memory ♡</span></div><div class="memory-caption"><span>02</span><p>One of my favourites</p></div></article>
+<article class="memory-card"><div class="memory-photo"><img src="images/memory-3.jpg" alt="A happy memory" loading="lazy"><span class="photo-placeholder">A happy day ♡</span></div><div class="memory-caption"><span>03</span><p>Something beautiful</p></div></article>
+<article class="memory-card"><div class="memory-photo"><img src="images/memory-4.jpg" alt="Another special memory" loading="lazy"><span class="photo-placeholder">Just us ♡</span></div><div class="memory-caption"><span>04</span><p>Forever in my heart</p></div></article></div><p class="gallery-footer">More memories, more reasons to smile ♡</p></section>
+<section class="reasons-section" id="reasons"><div class="section-heading"><p class="eyebrow">A FEW LITTLE THINGS</p><h2>Reasons why you're special</h2><p>There are more reasons than I could ever count.</p></div><div class="reasons-grid">
+<article class="reason-card"><span class="reason-number">01</span><span class="reason-icon">♡</span><h3>Your heart</h3><p>The way you care about the people you love.</p></article>
+<article class="reason-card"><span class="reason-number">02</span><span class="reason-icon">✿</span><h3>Your smile</h3><p>One little smile can make an ordinary day better.</p></article>
+<article class="reason-card"><span class="reason-number">03</span><span class="reason-icon">✧</span><h3>Your presence</h3><p>Even the simplest moments feel special with you.</p></article>
+<article class="reason-card"><span class="reason-number">04</span><span class="reason-icon">୨୧</span><h3>Just being you</h3><p>You don't have to be anyone else to be enough.</p></article></div></section>
+<section class="lily-section" id="lily"><div class="lily-background-glow"></div><div class="lily-content"><p class="eyebrow">A FLOWER FOR YOU</p><h2>For someone as lovely as a lily</h2><p class="lily-description">A little flower, for a person who makes life feel a little more beautiful.</p><p class="lily-caption">Just like this flower, keep blooming. ♡</p></div></section>
+<section class="countdown-section" id="countdown"><div class="countdown-card"><p class="eyebrow">A DAY MADE FOR YOU</p><h2>20 February 2027</h2><p class="countdown-message">Counting down to your special day.</p><div class="countdown-timer" id="countdownTimer">
+<div class="countdown-unit"><strong id="countdownDays">00</strong><span>Days</span></div><div class="countdown-separator">:</div><div class="countdown-unit"><strong id="countdownHours">00</strong><span>Hours</span></div><div class="countdown-separator">:</div><div class="countdown-unit"><strong id="countdownMinutes">00</strong><span>Minutes</span></div><div class="countdown-separator">:</div><div class="countdown-unit"><strong id="countdownSeconds">00</strong><span>Seconds</span></div></div></div></section>
+<section class="birthday-section" id="birthday"><div class="section-heading"><p class="eyebrow">TODAY IS ALL ABOUT YOU</p><h2>Make a little wish</h2><p>Close your eyes and wish for something beautiful.</p></div><div class="cake-scene"><div class="cake-glow"></div><div class="cake"><div class="cake-candle"><div class="candle-flame" id="candleFlame"></div></div><div class="cake-top"></div><div class="cake-layer cake-layer-top"><div class="cake-icing"></div></div><div class="cake-layer cake-layer-bottom"><div class="cake-icing"></div></div><div class="cake-decoration"><span>♡</span><span>♡</span><span>♡</span></div></div><button class="primary-button wish-button" id="wishButton" type="button">Make a Wish ♡</button><p class="wish-message" id="wishMessage" aria-live="polite">Your wish deserves to come true.</p></div></section>
+<section class="surprise-section" id="surprise"><div class="surprise-card"><div class="surprise-decoration"><span>✧</span><span>♡</span><span>✿</span></div><p class="eyebrow">ONE LAST THING</p><h2>There's something for you...</h2><p class="surprise-description">A little surprise, saved especially for you.</p><button class="primary-button surprise-button" id="surpriseButton" type="button">Reveal Your Surprise <span>♡</span></button><div class="surprise-reveal" id="surpriseReveal" aria-hidden="true"><div class="reveal-flower">✿</div><h3>You're my favourite person.</h3><p>No matter how many birthdays pass, I hope you always feel loved, appreciated and happy.</p><span class="reveal-signature">With all my love ♡</span></div></div></section>
+<section class="ending-section" id="ending"><div class="ending-content"><div class="ending-flower">✿</div><p class="eyebrow">UNTIL FOREVER</p><h2>Happy Birthday, Tanu ♡</h2><p>May your life always be filled with little joys, beautiful memories and endless happiness.</p><span class="ending-signature">Made with love, just for you.</span><a href="#home" class="back-to-top">Back to the beginning ↑</a></div></section>
+</main>
+<footer class="site-footer"><p>Made with love <span>♡</span> for Tanu</p><span class="footer-date">20 · 02 · 2027</span></footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Memory photo viewer" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image">×</button><img src="" alt="Selected memory" id="lightboxImage"></div>
+<div class="transition-overlay" id="transitionOverlay" aria-hidden="true"><div class="transition-flower">✿</div></div>
+<script>
+/* ORIGINAL WEBGL LILY ENGINE IS INSERTED BELOW */
+
+(() => {
+"use strict";
+const TAU=Math.PI*2,cv=document.getElementById("gl");
+const gl=cv&&cv.getContext("webgl",{antialias:true,alpha:true,preserveDrawingBuffer:false,powerPreference:"high-performance"});
+if(!gl){const f=document.querySelector(".flower-fallback");if(f)f.style.display="block";return;}
+let seed=20261110;
+const rand=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+const rnd=(a,b)=>a+rand()*(b-a),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const smooth=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x);};
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const norm=v=>{let l=Math.hypot(...v)||1;return v.map(x=>x/l);};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const LIGHT=norm([-.35,.55,.78]),PTS=[],HAIR=[],CONN=[],samples=[];
+const put=(a,p,c,v,s,f)=>a.push(...p,...c,...v,s,f);
+function frame(center,axis){
+ const Z=norm(axis);let X=cross([0,1,0],Z);if(Math.hypot(...X)<1e-3)X=[1,0,0];X=norm(X);const Y=cross(Z,X);
+ return {pt:p=>[0,1,2].map(i=>center[i]+X[i]*p[0]+Y[i]*p[1]+Z[i]*p[2]),dir:p=>[0,1,2].map(i=>X[i]*p[0]+Y[i]*p[1]+Z[i]*p[2])};
+}
+function petalSurface(o){
+ const N=140,R=new Float32Array(N+1),Z=new Float32Array(N+1),PH=new Float32Array(N+1);let r=.03*o.L,z=0;
+ for(let i=0;i<=N;i++){let u=i/N,p=o.phi0+o.a1*u+o.a2*u*u*u;R[i]=r;Z[i]=z;PH[i]=p;r+=Math.sin(p)*o.L/N;z+=Math.cos(p)*o.L/N;}
+ const ca=Math.cos(o.az),sa=Math.sin(o.az),width=u=>o.W*Math.pow(Math.sin(Math.PI*Math.pow(clamp(u),.78)),.72);
+ function pos(u,v){u=clamp(u);let f=u*N,i=Math.min(N-1,f|0),t=f-i,rr=R[i]+(R[i+1]-R[i])*t,zz=Z[i]+(Z[i+1]-Z[i])*t,ph=PH[i]+(PH[i+1]-PH[i])*t,w=width(u),nr=-Math.cos(ph),nz=Math.sin(ph),tw=o.tw*u,ct=Math.cos(tw),st=Math.sin(tw);
+ let off=w*(-o.k*v*v+o.ruf*Math.sin(u*o.fr+o.ph+v*1.3)*v*v*smooth(.15,.6,u)+o.ruf*.5*Math.sin(u*o.fr*2.3+o.ph*2-v*2)*Math.abs(v)*v*v*u-.10*Math.exp(-v*v/.02));
+ let side=v*w*ct-off*st,n=v*w*st+off*ct,rad=rr+nr*n,zloc=zz+nz*n,tang=v*w*ct-off*st+o.bend*u*u*o.L;
+ return [ca*rad-sa*tang,sa*rad+ca*tang,zloc];}
+ function inner(u){let p=PH[Math.round(clamp(u)*N)];return [-Math.cos(p)*ca,-Math.cos(p)*sa,Math.sin(p)];}
+ return {pos,width,inner};
+}
+const C={crimson:[.82,.07,.27],pink:[.95,.33,.52],pale:[1,.86,.91],deep:[.46,.01,.14],nectar:[.90,.82,.22],backPink:[.80,.42,.55],backGreen:[.66,.70,.34],wiltY:[.88,.76,.26],wiltP:[.74,.40,.50],leafD:[.10,.26,.08],leafL:[.32,.52,.18]};
+function addPetal(fr,o,mode,nPts,nHair){
+ const S=petalSurface(o),spots=[];
+ if(mode!=="leaf")for(let i=0;i<(mode==="lily"?110:40);i++)spots.push([.07+.62*Math.pow(rand(),1.25),rnd(-.8,.8),rnd(.004,.011)*o.L]);
+ for(let i=0;i<nPts;i++){
+  let u=Math.pow(rand(),.85),v=rnd(-1,1),av=Math.abs(v),P=S.pos(u,v),e=.004,Pu=S.pos(u+e,v),Pv=S.pos(u,v+e);
+  let nl=norm(cross(Pu.map((x,j)=>x-P[j]),Pv.map((x,j)=>x-P[j]))),ni=S.inner(u);
+  if(nl[0]*ni[0]+nl[1]*ni[1]+nl[2]*ni[2]<0)nl=nl.map(x=>-x);
+  let n=fr.dir(nl),front=n[2]>0;if(!front)n=n.map(x=>-x);
+  const W=fr.pt(P);let c;
+  if(mode==="leaf"){c=mix(C.leafD,C.leafL,.25+.5*rand()*u);if(av<.06)c=mix(c,C.leafL,.6);}
+  else if(mode==="wilt"){c=mix(C.wiltY,C.wiltP,smooth(.25,.9,av)*.8+.15*Math.sin(u*9+v*3));c=mix(c,C.pale,smooth(.86,1,av)*.8);}
+  else if(front){c=mix(C.crimson,C.pink,smooth(.3,.85,av));if(av<.12&&u>.25)c=mix(c,C.deep,.35*(1-av/.12));c=mix(c,C.pale,Math.max(smooth(.8,1,av),smooth(.86,1,u)*.6));let nect=(1-smooth(.12,.5,u))*(1-smooth(.08,.3+.2*(1-u),av));c=mix(c,C.nectar,nect);}
+  else{c=mix(C.backPink,C.backGreen,(1-smooth(0,.35,av))*.75);c=mix(c,C.pale,smooth(.8,1,av)*.7);}
+  if(mode!=="leaf"&&(front||mode==="wilt")){let w=S.width(u);for(const sp of spots){let du=(u-sp[0])*o.L,dv=(v-sp[1])*w;if(du*du*.5+dv*dv<sp[2]*sp[2]){c=mix(c,C.deep,mode==="lily"?.9:.5);break;}}}
+  let diff=Math.max(0,n[0]*LIGHT[0]+n[1]*LIGHT[1]+n[2]*LIGHT[2]),sh=(.36+.8*diff)*(.55+.45*smooth(0,.3,u))*(.84+.3*rand());if(rand()<.04)sh*=1.5;
+  put(PTS,W,c.map(x=>Math.min(1,x*sh)),[0,0,0],rand(),0);if(i%14===0)samples.push(W);
+ }
+ for(let i=0;i<nHair;i++){let u=.06+.94*Math.pow(rand(),.8),v=rand()<.5?-1:1,P=S.pos(u,v),Q=S.pos(Math.min(1.02,u+.03*rnd(-1,2)),v*1.3),d=norm(Q.map((x,j)=>x-P[j]));d=norm(d.map(x=>x+rnd(-.45,.45)));let len=o.L*rnd(.025,.075)*(rand()<.08?2.2:1)*(mode==="leaf"?.6:1),W=fr.pt(P),V=fr.dir(d).map(x=>x*len),base=mode==="leaf"?[.45,.6,.3]:mode==="wilt"?[.95,.88,.6]:[.97,.8,.86],tip=mode==="leaf"?[.7,.8,.55]:[1,.95,.96],s=rand();put(HAIR,W,base,V,s,0);put(HAIR,W,tip,V,s,1);}
+}
+function petalOpts(L,az,inner,droop){return {L:L*rnd(.9,1.06),W:L*(inner?rnd(.2,.235):rnd(.15,.18)),az,phi0:droop?rnd(.05,.25):rnd(.7,.9),a1:droop?rnd(.3,.7):rnd(.9,1.25),a2:droop?rnd(.2,1.2):rnd(1.2,2.3),tw:rnd(-1,1),bend:rnd(-.18,.18),k:rnd(.22,.4),ruf:rnd(.16,.3),fr:rnd(16,26),ph:rnd(0,TAU)};}
+function addStamens(fr,L){let base=rnd(0,TAU);for(let i=0;i<7;i++){let pist=i===6,a=pist?rnd(0,TAU):base+i*TAU/6+rnd(-.25,.25),len=L*(pist?.78:rnd(.55,.68)),spread=pist?.12:rnd(.28,.42),ca=Math.cos(a),sa=Math.sin(a),at=t=>{let r=spread*len*t*t,z=len*t*(1-.15*t);return[ca*r,sa*r,z];};
+ for(let k=0;k<520;k++){let t=rand(),p=at(t),j=.007*L,c=pist?[.72,.8,.42]:mix([.8,.86,.36],[.97,.8,.2],t),sh=rnd(.7,1.15);put(PTS,fr.pt(p.map((x,q)=>x+rnd(-j,j))),c.map(x=>Math.min(1,x*sh)),[0,0,0],rand(),0);}
+ let tip=at(1),t0=at(.96),ax=norm(tip.map((x,q)=>x-t0[q])),side=norm(cross(ax,[ca,sa,.3]));
+ for(let k=0;k<(pist?160:420);k++){let s=rnd(-1,1),th=rnd(0,TAU),rr=(pist?.022:.02)*L*Math.sqrt(1-s*s),along=pist?ax:side,o2=cross(along,pist?side:ax),hl=(pist?.02:.075)*L,p=tip.map((x,q)=>x+along[q]*s*hl+(o2[q]*Math.cos(th)+(pist?side[q]:ax[q])*Math.sin(th))*rr),c=pist?[.45,.5,.22]:mix([.55,.2,.05],[.9,.5,.15],rand());put(PTS,fr.pt(p),c,[0,0,0],rand(),0);}
+}}
+function addLily(center,axis,L,opts={}){let fr=frame(center,axis),base=rnd(0,TAU),droop=!!opts.wilt,n=opts.n||15000;for(let k=0;k<2;k++)for(let i=0;i<3;i++){let az=base+i*TAU/3+(k?TAU/6:0)+rnd(-.12,.12);addPetal(fr,petalOpts(L,az,k===1,droop),droop?"wilt":"lily",k?n:(n*.8|0),droop?400:700);}if(!droop)addStamens(fr,L);}
+function addLeaf(origin,axis,az,L){let fr=frame(origin,axis);addPetal(fr,{L,W:L*.13,az,phi0:rnd(.9,1.3),a1:rnd(.2,.6),a2:rnd(0,.5),tw:rnd(-.5,.5),bend:rnd(-.1,.1),k:.5,ruf:.05,fr:9,ph:rnd(0,TAU)},"leaf",6500,160);}
+function addBud(center,axis,L){let fr=frame(center,axis);for(let i=0;i<9000;i++){let s=rand(),th=rnd(0,TAU),rib=Math.cos(3*th),rad=.17*L*Math.pow(Math.sin(Math.PI*Math.pow(s,.72)),.8)*(1+.1*rib),p=fr.pt([rad*Math.cos(th),rad*Math.sin(th),s*L]),n=fr.dir(norm([Math.cos(th),Math.sin(th),.25-s*.5]));if(n[2]<0)n=n.map(x=>-x);let c=mix([.28,.46,.14],[.88,.84,.3],smooth(.05,.55,s));if(rib<-.75)c=mix(c,[.3,.4,.1],.6);let sh=(.3+.8*Math.max(0,n[0]*LIGHT[0]+n[1]*LIGHT[1]+n[2]*LIGHT[2]))*rnd(.85,1.15);put(PTS,p,c.map(x=>Math.min(1,x*sh)),[0,0,0],rand(),0);if(i%14===0)samples.push(p);if(i%22===0){let d=fr.dir(norm([Math.cos(th)+rnd(-.4,.4),Math.sin(th)+rnd(-.4,.4),rnd(-.3,.5)])).map(x=>x*L*rnd(.02,.05)),s0=rand();put(HAIR,p,[.9,.88,.5],d,s0,0);put(HAIR,p,[1,1,.85],d,s0,1);}}}
+function addStem(a,ctrl,b,rad){for(let i=0;i<4200;i++){let t=rand(),m=1-t,th=rnd(0,TAU),c=[0,1,2].map(q=>m*m*a[q]+2*m*t*ctrl[q]+t*t*b[q]),n=[Math.cos(th),0,Math.sin(th)],p=[c[0]+n[0]*rad,c[1],c[2]+n[2]*rad],sh=(.25+.75*Math.max(0,n[0]*LIGHT[0]+Math.abs(n[2])*LIGHT[2]))*rnd(.8,1.15);put(PTS,p,[.22*sh,.42*sh,.13*sh],[0,0,0],rand(),0);if(i%40===0)samples.push(p);}}
+function buildScene(){
+ const root=[.12,-2.5,-.35],F=[{c:[-.52,.8,0],a:[-.72,.28,.63],L:1.15},{c:[.52,.18,.28],a:[.30,.02,.95],L:1.2},{c:[-.60,-.85,.12],a:[-.42,-.5,.75],L:1.18}],wilt={c:[.78,-.8,-.1],a:[.22,-.95,.2],L:.95},bud={c:[.34,1.2,-.3],a:[.25,.95,.15],L:.72};
+ for(const f of [...F,wilt,bud]){let ax=norm(f.a),back=[f.c[0]-ax[0]*.7,f.c[1]-ax[1]*.7-.3,f.c[2]-ax[2]*.7];addStem(f.c,back,root,.032);}
+ addLeaf([.05,.75,-.3],[.2,.9,.3],.3,.9);addLeaf([.1,-.2,-.3],[-.1,.9,.3],2.6,.85);addLeaf([.2,-.5,-.35],[.5,.7,.3],0,.95);addLeaf([.1,-1.4,-.3],[-.5,.6,.4],3.3,.8);addLeaf([.55,.9,-.4],[.6,.6,.2],.4,.7);
+ addBud(bud.c,bud.a,bud.L);addLily(wilt.c,wilt.a,wilt.L,{wilt:true,n:9000});for(const f of F)addLily(f.c,f.a,f.L);
+ const bins=new Map(),bh=.022;samples.forEach((p,i)=>{let k=Math.floor(p[1]/bh);if(!bins.has(k))bins.set(k,[]);bins.get(k).push(i);});
+ let made=0,guard=0;while(made<6000&&guard++<200000){let a=samples[rand()*samples.length|0],row=bins.get(Math.floor(a[1]/bh)+(rand()*3|0)-1);if(!row)continue;let b=samples[row[rand()*row.length|0]],dx=Math.abs(a[0]-b[0]);if(dx<.25||dx>1.3)continue;let z=Math.min(a[2],b[2])-rnd(.2,.5),g=rnd(.3,.9),col=[g,g*.95,g*.93];put(CONN,[a[0],a[1],z],col,[0,0,0],rand(),0);put(CONN,[b[0],b[1],z],col,[0,0,0],rand(),0);made++;}
+}
+buildScene();
+const VS=`attribute vec3 aPos,aCol,aVec;attribute vec2 aSF;uniform mat3 uR;uniform float uT,uF,uAsp,uPs,uAlpha,uBias,uHair;varying vec4 vC;
+vec3 flow(vec3 p,float t){return vec3(sin(p.y*1.9+t*.55)+.6*sin(p.z*3.1+p.x*1.3+t*.37),sin(p.x*2.2+t*.47+1.7)+.6*sin(p.z*2.7-t*.41+p.y*.9),sin(p.x*2.9+p.y*1.1+t*.43)+.6*sin(p.y*2.5-t*.52));}
+void main(){float s=aSF.x,tip=aSF.y;vec3 p=aPos;p+=.045*flow(p,uT);p+=.012*flow(p*3.7+4.,uT*1.9);p+=.0035*vec3(sin(uT*2.3+s*90.),cos(uT*2.9+s*70.),sin(uT*1.7+s*50.));vec3 hv=aVec*uHair*(.7+.5*sin(uT*1.4+s*40.));hv+=length(aVec)*.4*vec3(sin(uT*2.1+s*61.),cos(uT*1.7+s*47.),sin(uT*1.3+s*29.));p+=tip*hv;vec3 q=uR*p;float w=6.-q.z;gl_Position=vec4(q.x*uF/uAsp,(q.y+.22)*uF,(-q.z*.15-uBias)*w,w);gl_PointSize=uPs*6./w;vC=vec4(aCol,uAlpha*(1.-.45*tip));}`;
+const FS=`precision mediump float;varying vec4 vC;void main(){gl_FragColor=vC;}`;
+function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+const loc={};for(const n of ["aPos","aCol","aVec","aSF"])loc[n]=gl.getAttribLocation(prog,n);
+const U={};for(const n of ["uR","uT","uF","uAsp","uPs","uAlpha","uBias","uHair"])U[n]=gl.getUniformLocation(prog,n);
+function buf(a){let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return{b,n:a.length/11};}
+const B={pts:buf(PTS),hair:buf(HAIR),conn:buf(CONN)};
+function bind(o){gl.bindBuffer(gl.ARRAY_BUFFER,o.b);let S=44;gl.enableVertexAttribArray(loc.aPos);gl.vertexAttribPointer(loc.aPos,3,gl.FLOAT,false,S,0);gl.enableVertexAttribArray(loc.aCol);gl.vertexAttribPointer(loc.aCol,3,gl.FLOAT,false,S,12);gl.enableVertexAttribArray(loc.aVec);gl.vertexAttribPointer(loc.aVec,3,gl.FLOAT,false,S,24);gl.enableVertexAttribArray(loc.aSF);gl.vertexAttribPointer(loc.aSF,2,gl.FLOAT,false,S,36);}
+let W=1,H=1,DPR=1;
+function resize(){let r=cv.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,1.5);W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);gl.viewport(0,0,cv.width,cv.height);}
+if("ResizeObserver"in window)new ResizeObserver(resize).observe(cv);addEventListener("resize",resize,{passive:true});resize();
+const mouse={x:0,y:0,tx:0,ty:0};
+cv.addEventListener("pointermove",e=>{let r=cv.getBoundingClientRect();mouse.tx=(e.clientX-r.left)/r.width*2-1;mouse.ty=(e.clientY-r.top)/r.height*2-1;},{passive:true});
+cv.addEventListener("pointerleave",()=>{mouse.tx=0;mouse.ty=0;},{passive:true});
+let paused=false,t=0,last=performance.now(),raf=0,visible=true;
+addEventListener("keydown",e=>{if(e.code==="Space"&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){paused=!paused;e.preventDefault();}});
+if("IntersectionObserver"in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!document.hidden&&!raf)raf=requestAnimationFrame(draw);}).observe(cv);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&visible&&!raf)raf=requestAnimationFrame(draw);});
+function draw(now){raf=0;if(document.hidden||!visible)return;let dt=Math.min(.05,(now-last)/1000);last=now;if(!paused)t+=dt;mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;
+ let ay=Math.sin(t*.23)*.10+mouse.x*.28,ax=Math.sin(t*.17+1)*.04+mouse.y*.16,cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax),R=[cy,sx*sy,-cx*sy,0,cx,sx,sy,-sx*cy,cx*cy],asp=cv.width/Math.max(1,cv.height);
+ gl.depthMask(true);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.uniformMatrix3fv(U.uR,false,R);gl.uniform1f(U.uT,t);gl.uniform1f(U.uAsp,asp);gl.uniform1f(U.uF,Math.min(3,6*asp/1.8));gl.uniform1f(U.uPs,Math.max(1.6,Math.min(cv.height,cv.width*1.2)/900*2.5));gl.uniform1f(U.uHair,1+.45*Math.sin(t*.55));
+ gl.disable(gl.BLEND);gl.depthMask(true);gl.uniform1f(U.uAlpha,1);gl.uniform1f(U.uBias,0);bind(B.pts);gl.drawArrays(gl.POINTS,0,B.pts.n);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(U.uAlpha,.2);bind(B.conn);gl.drawArrays(gl.LINES,0,B.conn.n);gl.uniform1f(U.uAlpha,.7);gl.uniform1f(U.uBias,.004);bind(B.hair);gl.drawArrays(gl.LINES,0,B.hair.n);
+ if(visible&&!document.hidden)raf=requestAnimationFrame(draw);
+}
+raf=requestAnimationFrame(draw);window.lilyRenderer={pause:()=>paused=true,resume:()=>paused=false,resize};
+})();
+</script>
+</body>
+</html>
